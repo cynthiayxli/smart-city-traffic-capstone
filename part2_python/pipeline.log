@@ -1,0 +1,126 @@
+2026-11-29 22:00:06,756 | INFO     | __main__ | === Visualisation run started ===
+2026-11-29 22:00:06,756 | INFO     | pipeline | === Pipeline run started: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part2_python\Metro_Interstate_Traffic_Volume.csv ===
+2026-11-29 22:00:06,809 | INFO     | pipeline | Loaded C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part2_python\Metro_Interstate_Traffic_Volume.csv: 48204 rows, 9 columns.
+2026-11-29 22:00:06,810 | INFO     | pipeline | Schema validation passed: all 9 expected columns present.
+2026-11-29 22:00:06,827 | INFO     | pipeline | Standardised 'holiday': no inconsistent values found.
+2026-11-29 22:00:06,835 | INFO     | pipeline | Standardised 'weather_main': no inconsistent values found.
+2026-11-29 22:00:06,851 | WARNING  | pipeline | Standardised 1730 value(s) in 'weather_description' (whitespace/casing inconsistencies).
+2026-11-29 22:00:06,871 | INFO     | pipeline | Parsed date_time: 2012-10-02 09:00:00 to 2018-09-30 23:00:00.
+2026-11-29 22:00:06,872 | WARNING  | pipeline | Detected 11976 missing hourly timestamps in the date range (gaps are not imputed).
+2026-11-29 22:00:06,885 | WARNING  | pipeline | Dropped 17 exact duplicate row(s): identical in all columns
+2026-11-29 22:00:06,917 | WARNING  | pipeline | Merged 7612 row(s) sharing a date_time into one row per hour: temp averaged (78 hour(s) had differing values), traffic_volume max, other columns first record.
+2026-11-29 22:00:06,919 | WARNING  | pipeline | Flagged 10 impossible value(s) in 'temp' outside [200.0, 330.0] (e.g. [0.0, 0.0, 0.0]); set to missing for imputation.
+2026-11-29 22:00:06,920 | WARNING  | pipeline | Flagged 1 impossible value(s) in 'rain_1h' outside [0.0, 500.0] (e.g. [9831.3]); set to missing for imputation.
+2026-11-29 22:00:06,921 | INFO     | pipeline | No impossible values in 'snow_1h' (plausible range [0.0, 500.0]).
+2026-11-29 22:00:06,921 | INFO     | pipeline | No impossible values in 'clouds_all' (plausible range [0.0, 100.0]).
+2026-11-29 22:00:06,922 | WARNING  | pipeline | Flagged 2 row(s) with traffic_volume = 0 as a possible sensor outage; retained as recorded.
+2026-11-29 22:00:06,923 | INFO     | pipeline | No IQR outliers in 'temp' (fences [241.2, 322.9]).
+2026-11-29 22:00:06,924 | INFO     | pipeline | No IQR outliers in 'traffic_volume' (fences [-4306.8, 10507.2]).
+2026-11-29 22:00:06,928 | DEBUG    | pipeline | Imputed 4 value(s) in 'temp' for 2014-01 with 259.900 (same year-month median).
+2026-11-29 22:00:06,931 | DEBUG    | pipeline | Imputed 6 value(s) in 'temp' for 2014-02 with 259.520 (same year-month median).
+2026-11-29 22:00:06,931 | WARNING  | pipeline | Imputed 10 missing/invalid value(s) in 'temp' using the monthly median.
+2026-11-29 22:00:06,934 | DEBUG    | pipeline | Imputed 1 value(s) in 'rain_1h' for 2016-07 with 0.000 (same year-month median).
+2026-11-29 22:00:06,934 | WARNING  | pipeline | Imputed 1 missing/invalid value(s) in 'rain_1h' using the monthly median.
+2026-11-29 22:00:06,935 | INFO     | pipeline | No missing values in 'snow_1h'; nothing to impute.
+2026-11-29 22:00:06,935 | INFO     | pipeline | No missing values in 'clouds_all'; nothing to impute.
+2026-11-29 22:00:06,940 | INFO     | pipeline | Missing-value check passed: no nulls remain.
+2026-11-29 22:00:06,941 | INFO     | pipeline | Pipeline finished. Row check: 48204 raw rows -> 40575 clean rows (7629 removed).
+2026-11-29 22:00:06,941 | INFO     | pipeline | === Pipeline run ended: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part2_python\Metro_Interstate_Traffic_Volume.csv ===
+2026-11-29 22:00:06,947 | INFO     | feature_engineering | === Feature engineering run started ===
+2026-11-29 22:00:06,947 | INFO     | feature_engineering | Shape before feature engineering: 40575 rows x 9 columns.
+2026-11-29 22:00:06,952 | DEBUG    | feature_engineering | Dataset info before feature engineering:
+<class 'pandas.DataFrame'>
+RangeIndex: 40575 entries, 0 to 40574
+Data columns (total 9 columns):
+ #   Column               Non-Null Count  Dtype         
+---  ------               --------------  -----         
+ 0   holiday              40575 non-null  object        
+ 1   temp                 40575 non-null  float64       
+ 2   rain_1h              40575 non-null  float64       
+ 3   snow_1h              40575 non-null  float64       
+ 4   clouds_all           40575 non-null  int64         
+ 5   weather_main         40575 non-null  object        
+ 6   weather_description  40575 non-null  object        
+ 7   date_time            40575 non-null  datetime64[us]
+ 8   traffic_volume       40575 non-null  int64         
+dtypes: datetime64[us](1), float64(3), int64(2), object(3)
+memory usage: 2.8+ MB
+
+2026-11-29 22:00:06,963 | INFO     | feature_engineering | Added time features: hour, day_of_week, month, is_weekend and 6 cyclical encoding columns
+2026-11-29 22:00:06,965 | DEBUG    | feature_engineering | weather_main counts: {'Clouds': 15123, 'Clear': 13366, 'Rain': 4769, 'Mist': 3069, 'Snow': 2297, 'Haze': 766, 'Drizzle': 515, 'Thunderstorm': 453, 'Fog': 201, 'Smoke': 15, 'Squall': 1}
+2026-11-29 22:00:06,965 | DEBUG    | feature_engineering | Rare weather types (<100 rows) grouped as 'Other': ['Smoke', 'Squall']
+2026-11-29 22:00:06,973 | DEBUG    | feature_engineering | Indicator counts: raining=2053, snowing=31, freezing=11482, high_temp=10527, low_visibility=4051.
+2026-11-29 22:00:06,974 | INFO     | feature_engineering | Added weather features: 10 columns from weather_main and 5 indicators.
+2026-11-29 22:00:06,976 | DEBUG    | feature_engineering | temp_c scaling: mean=8.2299, std=13.0965.
+2026-11-29 22:00:06,977 | DEBUG    | feature_engineering | clouds_all scaling: min=0.0, max=100.0.
+2026-11-29 22:00:06,979 | DEBUG    | feature_engineering | rain_1h skew before log1p: 28.64, after: 8.45.
+2026-11-29 22:00:06,979 | INFO     | feature_engineering | Added scaled features: temp_c_scaled (z-score), clouds_all_scaled (min-max), rain_1h_log1p (log transform).
+2026-11-29 22:00:06,980 | DEBUG    | feature_engineering | Quartile thresholds for congestion_level: Q1=1248.5, Q3=4952.0.
+2026-11-29 22:00:06,989 | DEBUG    | feature_engineering | congestion_level counts: {'Medium': 20289, 'Low': 10144, 'High': 10142}
+2026-11-29 22:00:06,990 | DEBUG    | feature_engineering | is_congested share: 0.1505.
+2026-11-29 22:00:06,990 | INFO     | feature_engineering | Added targets: congestion_level (quartile-based Low/Medium/High), congestion_level_code and is_congested (> 5500 vehicles).
+2026-11-29 22:00:06,996 | INFO     | feature_engineering | Shape after feature engineering: 40575 rows x 41 columns.
+2026-11-29 22:00:06,996 | INFO     | feature_engineering | === Feature engineering run ended ===
+2026-11-29 22:00:07,004 | DEBUG    | feature_engineering | Dataset info after feature engineering:
+<class 'pandas.DataFrame'>
+RangeIndex: 40575 entries, 0 to 40574
+Data columns (total 41 columns):
+ #   Column                 Non-Null Count  Dtype         
+---  ------                 --------------  -----         
+ 0   holiday                40575 non-null  object        
+ 1   temp                   40575 non-null  float64       
+ 2   rain_1h                40575 non-null  float64       
+ 3   snow_1h                40575 non-null  float64       
+ 4   clouds_all             40575 non-null  int64         
+ 5   weather_main           40575 non-null  object        
+ 6   weather_description    40575 non-null  object        
+ 7   date_time              40575 non-null  datetime64[us]
+ 8   traffic_volume         40575 non-null  int64         
+ 9   hour                   40575 non-null  int32         
+ 10  day_of_week            40575 non-null  int32         
+ 11  month                  40575 non-null  int32         
+ 12  is_weekend             40575 non-null  int64         
+ 13  hour_sin               40575 non-null  float64       
+ 14  hour_cos               40575 non-null  float64       
+ 15  dow_sin                40575 non-null  float64       
+ 16  dow_cos                40575 non-null  float64       
+ 17  month_sin              40575 non-null  float64       
+ 18  month_cos              40575 non-null  float64       
+ 19  weather_Clear          40575 non-null  int64         
+ 20  weather_Clouds         40575 non-null  int64         
+ 21  weather_Drizzle        40575 non-null  int64         
+ 22  weather_Fog            40575 non-null  int64         
+ 23  weather_Haze           40575 non-null  int64         
+ 24  weather_Mist           40575 non-null  int64         
+ 25  weather_Other          40575 non-null  int64         
+ 26  weather_Rain           40575 non-null  int64         
+ 27  weather_Snow           40575 non-null  int64         
+ 28  weather_Thunderstorm   40575 non-null  int64         
+ 29  temp_c                 40575 non-null  float64       
+ 30  is_raining             40575 non-null  int64         
+ 31  is_snowing             40575 non-null  int64         
+ 32  is_freezing            40575 non-null  int64         
+ 33  is_high_temp           40575 non-null  int64         
+ 34  is_low_visibility      40575 non-null  int64         
+ 35  temp_c_scaled          40575 non-null  float64       
+ 36  clouds_all_scaled      40575 non-null  float64       
+ 37  rain_1h_log1p          40575 non-null  float64       
+ 38  congestion_level       40575 non-null  category      
+ 39  congestion_level_code  40575 non-null  int8          
+ 40  is_congested           40575 non-null  int64         
+dtypes: category(1), datetime64[us](1), float64(13), int32(3), int64(19), int8(1), object(3)
+memory usage: 11.7+ MB
+
+2026-11-29 22:00:07,004 | DEBUG    | __main__ | Plot data check passed: 40575 rows, all 7 required columns present.
+2026-11-29 22:00:07,008 | DEBUG    | __main__ | Hourly demand: overall peak 16:00 = 5709, morning peak 7:00 = 4770, lowest 3:00 = 373.
+2026-11-29 22:00:07,157 | INFO     | __main__ | Saved figure: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part2_python\figures\traffic_demand_by_hour.png
+2026-11-29 22:00:07,168 | DEBUG    | __main__ | Heatmap: peak cell Wed 16:00 = 6414; lowest cell = 277.
+2026-11-29 22:00:07,302 | INFO     | __main__ | Saved figure: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part2_python\figures\weekday_vs_weekend_traffic.png
+2026-11-29 22:00:07,304 | DEBUG    | __main__ | Weather types left out (< 100 hours): {'Smoke': 15, 'Squall': 1}
+2026-11-29 22:00:07,319 | DEBUG    | __main__ | Weather medians: all-hours ratio=2.22, rush-hour ratio=1.09.
+2026-11-29 22:00:07,320 | DEBUG    | __main__ | Weekday rush hours (6-9am and 3-6pm) per weather type: {'Fog': 51, 'Mist': 649, 'Thunderstorm': 72, 'Clear': 1983, 'Snow': 406, 'Drizzle': 90, 'Rain': 895, 'Clouds': 2930, 'Haze': 113}
+2026-11-29 22:00:07,550 | INFO     | __main__ | Saved figure: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part2_python\figures\traffic_by_weather.png
+2026-11-29 22:00:07,560 | DEBUG    | __main__ | Congestion over time: 72 months in range, 52 usable, 20 shown as gaps (coverage < 75%).
+2026-11-29 22:00:07,563 | DEBUG    | __main__ | Seasonal means: Dec-Jan 10.6%, Mar-May 17.1%; lowest month 2016-07 = 6.4%.
+2026-11-29 22:00:07,691 | INFO     | __main__ | Saved figure: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part2_python\figures\congestion_over_time.png
+2026-11-29 22:00:07,692 | INFO     | __main__ | === Visualisation run ended: 4 figure(s) saved ===
