@@ -151,7 +151,6 @@ def main():
     setup_logging(debug="--debug" in sys.argv[1:])
     try:
         df = clean_data(default_input)
-        #features = engineer_features(df)
     except PipelineError as exc:
         logger.error("Cleaning failed: %s", exc, exc_info=True)
         return 1        
