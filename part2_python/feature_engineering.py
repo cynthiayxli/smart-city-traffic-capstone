@@ -23,8 +23,6 @@ def add_time_features(df):
     df["month"] = parts.month
     df["is_weekend"] = (df["day_of_week"] >= 5).astype(int)
 
-    #weekend = df["is_weekend"] == 0
-
     # cyclical encodings for time, day and month
     df["hour_sin"] = np.sin(2 * np.pi * df["hour"] / 24)
     df["hour_cos"] = np.cos(2 * np.pi * df["hour"] / 24)
@@ -136,7 +134,6 @@ def engineer_features(df):
     df, weather_columns, rare = add_weather_features(df)
     df = add_scaled_features(df)
     df = add_traffic_target(df)
-    #df = select_model_columns(df, weather_columns)
 
     n_null = int(df.isna().sum().sum())
     if n_null:
