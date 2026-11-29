@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])) # 1 folder level up
+cli_log_file = Path(__file__).resolve().parent / "traffic_query_cli.log"
 
 from pipeline import clean_data, default_input, PipelineError, setup_logging
 from feature_engineering import engineer_features, FeatureEngineeringError
@@ -27,7 +28,6 @@ def emit(text=""):
     print(text)
 
 DATE_FORMATS = ("%Y-%m-%d %H:%M", "%Y-%m-%d %H", "%Y-%m-%d")
-DAY_TYPES = ("all", "weekday", "weekend")
 
 # --------------------------------------------------------------------------- #
 # Input validation
@@ -41,7 +41,7 @@ def parse_when(text):
             continue
         return pd.Timestamp(parsed), fmt != "%Y-%m-%d"
     raise InvalidInputError(
-        f"'{text}' is not a valid date/time. Use YYYY-MM-DD or 'YYYY-MM-DD HH:MM', "
+        f"'{text}' is not a valid date/time. Use 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM', "
         f"for example 2016-10-02 or '2016-10-02 09:00'.")
 
 
@@ -49,6 +49,8 @@ def validate_args(args):
     """Check argument values that argparse cannot check. Runs before the dataset is loaded."""
     if args.command == "lookup":
         args.when_ts, args.has_time = parse_when(args.when)
+    if args.command == "peaks" and not 1 <= args.top <= 24:
+        raise InvalidInputError(f"--top must be between 1 and 24, got {args.top}.")
 
 
 # --------------------------------------------------------------------------- #
@@ -109,7 +111,25 @@ def cmd_lookup(df, args):
             .rename(columns={"traffic_volume": "Vehicles", "congestion_level": "Congestion",
                              "weather_main": "Weather"}).to_string(index=False))
 
-COMMANDS = {"lookup": cmd_lookup}
+def cmd_peaks(df,args):
+    """Busiest hours of the day"""
+    top = df.groupby("hour")["traffic_volume"].mean().sort_values(ascending=False).head(args.top)
+    emit(f"Top {args.top} busiest hours (avg vehicles per hour):")
+    for hour, average in top.items():
+        emit(f" {hour:02d}:00   {average:,.0f}")
+
+def cmd_compare(df,args):
+    """Average traffic on weekdays vs weekends"""
+    weekday = df.loc[df["is_weekend"] == 0, "traffic_volume"].mean()
+    weekend = df.loc[df["is_weekend"] == 1, "traffic_volume"].mean()
+    emit(f"Weekday average: {weekday:,.0f} vehicles per hour")
+    emit(f"Weekend average: {weekend:,.0f} vehicles per hour")
+    emit(f"Weekdays are {weekday / weekend - 1:.0%} busier.")
+
+COMMANDS = {"lookup": cmd_lookup,
+            "peaks": cmd_peaks,
+            "compare": cmd_compare            
+            }
 
 # --------------------------------------------------------------------------- #
 # Entry point
@@ -119,8 +139,13 @@ def build_parser():
                                    epilog="Add --debug anywhere to log DEBUG messages.")
     sub = parser.add_subparsers(dest="command", required=True, metavar="command")
 
-    p = sub.add_parser("lookup", help="traffic for a date or a date and hour")
+    p = sub.add_parser("lookup", help='traffic for a date or a date and hour. syntax: lookup "YYYY-MM-DD HH:MM" (time optional)')
     p.add_argument("when", help="'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM'")
+
+    p = sub.add_parser("peaks", help="busiest hours of the day. syntax: peaks --top N (where N is between 1-24). default=5")
+    p.add_argument("--top", type = int, default = 5, help="how many hours to list (default = 5)")
+
+    p = sub.add_parser("compare", help="compare weekday vs weekend traffic. syntax: compare")
 
     return parser
 
@@ -129,7 +154,7 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     debug = "--debug" in argv
     argv = [arg for arg in argv if arg != "--debug"]
-    setup_logging(debug=debug, file_mode="w")
+    setup_logging(log_file=cli_log_file, debug=debug, file_mode="a")
     if not debug:                                  
         for name in ("pipeline", "feature_engineering"):
             logging.getLogger(name).setLevel(logging.ERROR)

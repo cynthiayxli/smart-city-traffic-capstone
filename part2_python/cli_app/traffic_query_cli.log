@@ -1,0 +1,17 @@
+2026-11-29 23:29:16,344 | INFO     | __main__ | Command triggered: lookup | arguments: {'when': '2016-10-02 09:00'} | debug=False
+2026-11-29 23:29:16,345 | INFO     | __main__ | === Traffic Query CLI: Load Data ===
+2026-11-29 23:29:16,587 | INFO     | __main__ | Dataset ready: 40575 hourly records from 2012-10-02 to 2018-09-30.
+2026-11-29 23:29:16,588 | INFO     | __main__ | === Traffic Query CLI: Data Loaded ===
+2026-11-29 23:29:24,582 | INFO     | __main__ | Command triggered: peaks | arguments: {'top': 3} | debug=False
+2026-11-29 23:29:24,582 | INFO     | __main__ | === Traffic Query CLI: Load Data ===
+2026-11-29 23:29:24,824 | INFO     | __main__ | Dataset ready: 40575 hourly records from 2012-10-02 to 2018-09-30.
+2026-11-29 23:29:24,824 | INFO     | __main__ | === Traffic Query CLI: Data Loaded ===
+2026-11-29 23:29:31,071 | INFO     | __main__ | Command triggered: compare | arguments: {} | debug=False
+2026-11-29 23:29:31,072 | INFO     | __main__ | === Traffic Query CLI: Load Data ===
+2026-11-29 23:29:31,317 | INFO     | __main__ | Dataset ready: 40575 hourly records from 2012-10-02 to 2018-09-30.
+2026-11-29 23:29:31,317 | INFO     | __main__ | === Traffic Query CLI: Data Loaded ===
+2026-11-29 23:29:37,744 | INFO     | __main__ | Command triggered: peaks | arguments: {'top': 0} | debug=False
+2026-11-29 23:29:37,745 | ERROR    | __main__ | Invalid input: --top must be between 1 and 24, got 0.
+2026-11-29 23:29:52,486 | ERROR    | __main__ | Invalid input: unrecognized arguments: lookup 2016-12-34
+2026-11-29 23:29:58,450 | INFO     | __main__ | Command triggered: lookup | arguments: {'when': '2016-12-34'} | debug=False
+2026-11-29 23:29:58,451 | ERROR    | __main__ | Invalid input: '2016-12-34' is not a valid date/time. Use 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM', for example 2016-10-02 or '2016-10-02 09:00'.
