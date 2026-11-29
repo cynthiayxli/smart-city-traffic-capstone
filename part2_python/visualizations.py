@@ -29,7 +29,7 @@ class VisualisationError(Exception):
 # --------------------------------------------------------------------------- #
 # Constants, style and export
 # --------------------------------------------------------------------------- #
-REQUIRED_COLUMNS = ["hour", "day_of_week", "is_weekend", "traffic_volume", "is_congested", "weather_main"]
+REQUIRED_COLUMNS = ["hour", "day_of_week", "is_weekend", "traffic_volume", "is_congested", "weather_main", "date_time"]
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]                  
 
 # Colours: categorical slots 1 and 2, one-hue blue ramp for magnitude, neutral text and grid.
@@ -151,7 +151,7 @@ def plot_weather_traffic(df):
     Interpretation: across all hours, weather types differ a lot (fog and mist look
     quiet, haze and clouds look busy), but much of that is when each weather occurs:
     fog and mist usually happens in the early morning, when roads are empty. 
-    When we consider a fixed time range (i.e. weekday rush hour), the differences drops.
+    When we consider a fixed time range (i.e. weekday rush hour), the differences drop.
     This suggests that time of day matters far more than weather type.
     """
     counts = df["weather_main"].value_counts()
@@ -169,7 +169,7 @@ def plot_weather_traffic(df):
     all_ratio = overall.max() / overall.min()
     rush_ratio = rush_median.max() / rush_median.min()
     logger.debug("Weather medians: all-hours ratio=%.2f, rush-hour ratio=%.2f.", all_ratio, rush_ratio)
-    logger.debug("Weekday rush hours (6-8am and 3-5pm) per weather type: %s", rush_n.to_dict())
+    logger.debug("Weekday rush hours (6-9am and 3-6pm) per weather type: %s", rush_n.to_dict())
 
     y = np.arange(len(order))
     x_max = max(overall.max(), rush_median.max()) * 1.4
@@ -182,7 +182,7 @@ def plot_weather_traffic(df):
     for pos, weather in zip(y, order):
         value = rush_median[weather]
         if np.isnan(value):
-            ax_rush.text(x_max * 0.01, pos, "non rush hours", va="center", fontsize=9,
+            ax_rush.text(x_max * 0.01, pos, "no rush hour data", va="center", fontsize=9,
                          color=TEXT_SECONDARY)
             continue
         ax_rush.barh(pos, value, color=BLUE, height=0.65)
@@ -191,7 +191,7 @@ def plot_weather_traffic(df):
 
     ax_all.set_yticks(y, [f"{weather} (n={counts[weather]:,})" for weather in order])
     ax_all.set_title("All hours", fontsize=10, fontweight="normal", color=TEXT_SECONDARY)
-    ax_rush.set_title("Weekdays rush hour: 6-8am and 3-6 pm only", fontsize=10, fontweight="normal", color=TEXT_SECONDARY)
+    ax_rush.set_title("Weekdays rush hour: 6-9am and 3-6 pm only", fontsize=10, fontweight="normal", color=TEXT_SECONDARY)
     for ax in (ax_all, ax_rush):
         ax.set_xlim(0, x_max)
         ax.set_xlabel("Median vehicles per hour")
@@ -286,11 +286,20 @@ def plot_congestion_over_time(df):
 # --------------------------------------------------------------------------- #
 # Run
 # --------------------------------------------------------------------------- #
+def validate_plot_data(df):
+    """Check if any needed columns is missing."""
+    missing = [col for col in REQUIRED_COLUMNS if col not in df.columns]
+    if missing:
+        raise VisualisationError(f"Plot data is missing required column(s): {missing}")
+    logger.debug("Plot data check passed: %d rows, all %d required columns present.",
+                 len(df), len(REQUIRED_COLUMNS))
+
 def run_visualisations():
     logger.info("=== Visualisation run started ===")
     clean = clean_data(default_input)
     features = engineer_features(clean.copy())          
     plot_df = features.assign(weather_main=clean["weather_main"])
+    validate_plot_data(plot_df)
 
     saved = [
         plot_hourly_demand(plot_df),
