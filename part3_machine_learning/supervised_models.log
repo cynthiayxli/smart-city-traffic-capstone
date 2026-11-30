@@ -1,25 +1,27 @@
-2026-11-30 01:52:58,274 | INFO     | __main__ | === Supervised models run started ===
-2026-11-30 01:52:58,509 | INFO     | __main__ | Data loaded: 40575 rows from 2012-10-02 to 2018-09-30.
-2026-11-30 01:52:58,510 | INFO     | __main__ | Holiday rows flagged: 53 (0.13% of rows).
-2026-11-30 01:52:58,521 | INFO     | __main__ | Proxy label created: high_risk = 1 for 2964 rows (7.3%).
-2026-11-30 01:52:58,521 | INFO     | __main__ | Feature set ready: 26 features.
-2026-11-30 01:52:58,522 | INFO     | __main__ | Chronological split: train 32460 rows (to 2017-10-26), test 8115 rows (from 2017-10-26)
-2026-11-30 01:52:58,522 | INFO     | __main__ | high_risk share: train 6.8%, test 9.4%.
-2026-11-30 01:52:58,522 | INFO     | __main__ | --- Classification: proxy accident risk ---
-2026-11-30 01:52:58,524 | INFO     | __main__ | Accuracy of always predicting 'not high risk': 0.906.
-2026-11-30 01:52:58,637 | INFO     | __main__ | Trained Logistic regression in 0.1 s.
-2026-11-30 01:52:58,652 | INFO     | __main__ | Logistic regression test results: accuracy=0.960 precision=0.701 recall=0.996 f1=0.823 roc_auc=0.994
-2026-11-30 01:52:59,528 | INFO     | __main__ | Trained Random forest in 0.9 s.
-2026-11-30 01:52:59,661 | INFO     | __main__ | Random forest test results: accuracy=0.984 precision=0.866 recall=0.987 f1=0.923 roc_auc=0.996
-2026-11-30 01:52:59,666 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\classifier_logistic_regression.joblib
-2026-11-30 01:52:59,806 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\classifier_random_forest.joblib
-2026-11-30 01:52:59,810 | INFO     | __main__ | Saved metrics: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\classification_metrics.csv
-2026-11-30 01:52:59,810 | INFO     | __main__ | --- Regression: traffic_volume ---
-2026-11-30 01:52:59,856 | INFO     | __main__ | Trained regressor Linear regression in 0.0 s.
-2026-11-30 01:52:59,874 | INFO     | __main__ | Linear regression test results: MAE=825.7 vehicles/hr (25.0% of mean), R-squared=0.710 (train 0.707)
-2026-11-30 01:53:00,401 | INFO     | __main__ | Trained regressor Random forest in 0.5 s.
-2026-11-30 01:53:00,477 | INFO     | __main__ | Random forest test results: MAE=261.9 vehicles/hr (7.9% of mean), R-squared=0.943 (train 0.951)
-2026-11-30 01:53:00,481 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\regression_linear_regression.joblib
-2026-11-30 01:53:00,583 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\regression_random_forest.joblib
-2026-11-30 01:53:00,585 | INFO     | __main__ | Saved metrics: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\regression_metrics.csv
-2026-11-30 01:53:00,585 | INFO     | __main__ | === Supervised models run ended ===
+2026-11-30 14:38:45,502 | INFO     | __main__ | === Supervised models run started ===
+2026-11-30 14:38:45,723 | INFO     | __main__ | Data loaded: 40575 rows from 2012-10-02 to 2018-09-30.
+2026-11-30 14:38:45,723 | INFO     | __main__ | Holiday rows flagged: 53 (0.13% of rows).
+2026-11-30 14:38:45,734 | INFO     | __main__ | Proxy label created: high_risk = 1 for 2964 rows (7.3%).
+2026-11-30 14:38:45,735 | INFO     | __main__ | Feature set ready: 26 features.
+2026-11-30 14:38:45,735 | WARNING  | __main__ | high_risk share shifts by 2.6 percentage points between train and test; test scores may not match training behaviour.
+2026-11-30 14:38:45,736 | WARNING  | __main__ | 2 training row(s) have zero traffic and are kept as recorded.
+2026-11-30 14:38:45,736 | INFO     | __main__ | Chronological split: train 32460 rows (to 2017-10-26), test 8115 rows (from 2017-10-26)
+2026-11-30 14:38:45,736 | INFO     | __main__ | high_risk share: train 6.8%, test 9.4%.
+2026-11-30 14:38:45,737 | INFO     | __main__ | --- Classification: proxy accident risk ---
+2026-11-30 14:38:45,738 | INFO     | __main__ | Accuracy of always predicting 'not high risk': 0.906.
+2026-11-30 14:38:45,844 | INFO     | __main__ | Trained Logistic regression in 0.1 s.
+2026-11-30 14:38:45,857 | INFO     | __main__ | Logistic regression test results: accuracy=0.960 precision=0.701 recall=0.996 f1=0.823 roc_auc=0.994
+2026-11-30 14:38:46,698 | INFO     | __main__ | Trained Random forest in 0.8 s.
+2026-11-30 14:38:46,807 | INFO     | __main__ | Random forest test results: accuracy=0.984 precision=0.866 recall=0.987 f1=0.923 roc_auc=0.996
+2026-11-30 14:38:46,812 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\classifier_logistic_regression.joblib
+2026-11-30 14:38:46,944 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\classifier_random_forest.joblib
+2026-11-30 14:38:46,949 | INFO     | __main__ | Saved metrics: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\classification_metrics.csv
+2026-11-30 14:38:46,950 | INFO     | __main__ | --- Regression: traffic_volume ---
+2026-11-30 14:38:46,993 | INFO     | __main__ | Trained Regressor Linear regression in 0.0 s.
+2026-11-30 14:38:47,008 | INFO     | __main__ | Linear regression test results: MAE=825.7 vehicles/hr (25.0% of mean), R-squared=0.710 (train 0.707)
+2026-11-30 14:38:47,493 | INFO     | __main__ | Trained Regressor Random forest in 0.5 s.
+2026-11-30 14:38:47,582 | INFO     | __main__ | Random forest test results: MAE=261.9 vehicles/hr (7.9% of mean), R-squared=0.943 (train 0.951)
+2026-11-30 14:38:47,584 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\regression_linear_regression.joblib
+2026-11-30 14:38:47,680 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\regression_random_forest.joblib
+2026-11-30 14:38:47,682 | INFO     | __main__ | Saved metrics: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\regression_metrics.csv
+2026-11-30 14:38:47,682 | INFO     | __main__ | === Supervised models run ended ===

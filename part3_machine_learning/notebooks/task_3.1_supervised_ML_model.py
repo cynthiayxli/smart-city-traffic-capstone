@@ -105,6 +105,13 @@ def build_features(df):
 def split_by_time(df):
     cut = int(len(df) * 0.8)
     train, test = df.iloc[:cut], df.iloc[cut:]
+    shift = test["high_risk"].mean() - train["high_risk"].mean()
+    if abs(shift) > 0.02:
+        logger.warning("high_risk share shifts by %.1f percentage points between train and test. "
+                       "Test scores may not match training behaviour.", shift * 100)
+    zero_rows = int((train["traffic_volume"] == 0).sum())
+    if zero_rows:
+        logger.warning("%d training row(s) have zero traffic and are kept as recorded.",zero_rows)
     logger.info("Chronological split: train %d rows (to %s), test %d rows (from %s)", len(train), train["date_time"].max().date(), len(test), test["date_time"].min().date())
     logger.info("high_risk share: train %.1f%%, test %.1f%%.", train["high_risk"].mean()*100, test["high_risk"].mean()*100)
     return train, test
@@ -227,10 +234,10 @@ def main():
         logger.error("Cleaning stage failed: %s", exc, exc_info=True)
         return 1
     except (FeatureEngineeringError, ModelingError) as exc:
-        logger.error("Classification failed: %s", exc, exc_info=True)
+        logger.error("Supervised models failed: %s", exc, exc_info=True)
         return 1
     except Exception as exc:
-        logger.error("Unexpected error, classification aborted: %s", exc, exc_info=True)
+        logger.error("Unexpected error, supervised models aborted: %s", exc, exc_info=True)
         return 1
     return 0
 
