@@ -32,7 +32,6 @@ smart-city-traffic-capstone/
 │   ├── figures/                                PNG output of visualizations.py
 │   └── pipeline.log                            log of pipeline, feature_engineering and visualisations
 └── part3_machine_learning/
-└── part3_machine_learning/
     ├── notebooks/
     │   ├── task_1_supervised_ML_model.py       classification and regression
     │   ├── task_2_unsupervised.py              K-means and association rules
@@ -52,7 +51,7 @@ smart-city-traffic-capstone/
     ├── model_api.log                           task 6.3 - deployment log
     ├── monitoring.log                          task 6.4 - monitoring log 
     ├── alerting.log                            task 6.5 - alerting log 
-    └── responsible_ai_report.pdf               bias, fairness, governance and sustainability
+    └── responsible_ai_report.md                bias, fairness, governance and sustainability
 ```
 
 The python scripts import from each other. Data is cleaned in `pipeline.py` and `clean_data()` is called in `feature_engineering.py` and `visualizations.py`. The CLI calls the `.py`s too. There is no intermediate cleaned `.csv`.
