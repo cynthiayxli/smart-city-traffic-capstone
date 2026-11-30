@@ -1,0 +1,9 @@
+2026-11-30 22:07:38,345 | INFO     | task_1_supervised_ML_model | Data loaded: 40575 rows from 2012-10-02 to 2018-09-30.
+2026-11-30 22:07:38,345 | INFO     | task_1_supervised_ML_model | Holiday rows flagged: 53 (0.13% of rows).
+2026-11-30 22:07:38,346 | INFO     | task_1_supervised_ML_model | Feature set ready: 26 features.
+2026-11-30 22:07:38,395 | INFO     | __main__ | Loaded regression_random_forest.joblib with 26 features.
+2026-11-30 22:07:38,399 | INFO     | __main__ | Starting API at http://127.0.0.1:8000 (interactive docs at /docs)
+2026-11-30 22:07:38,420 | INFO     | uvicorn.error | Started server process [23588]
+2026-11-30 22:07:38,420 | INFO     | uvicorn.error | Waiting for application startup.
+2026-11-30 22:07:38,421 | INFO     | uvicorn.error | Application startup complete.
+2026-11-30 22:07:38,422 | INFO     | uvicorn.error | Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
