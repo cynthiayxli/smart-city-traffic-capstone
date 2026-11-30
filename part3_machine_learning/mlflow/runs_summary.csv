@@ -1,0 +1,6 @@
+experiment,run,run_id,model_version,accuracy,precision,recall,f1,roc_auc,mae,mae_pct_of_mean,r2,train_r2
+high-risk-classification,Logistic regression,c0df97ccc19a4586bbb80de22c2790c4,,0.9598,0.7015,0.9961,0.8232,0.9942,,,,
+high-risk-classification,Random forest,0d7f8721f3204b539daede8e2d7a7bc3,,0.9845,0.8664,0.9869,0.9227,0.996,,,,
+traffic-volume-regression,Linear regression,66be54408c224b3a8100e6d4006feca0,1,,,,,,825.7412,24.9502,0.71,0.7067
+traffic-volume-regression,Random forest,a6bc7d07afc84b63a9e7370a2cc4ce4f,2,,,,,,261.9265,7.9142,0.9432,0.9509
+traffic-volume-regression,Neural network,fa6d3be9eee74ae98b6b938b15ebc205,3,,,,,,299.4755,9.0488,0.9352,0.9443

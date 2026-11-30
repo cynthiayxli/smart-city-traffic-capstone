@@ -1,0 +1,30 @@
+2026-11-30 19:57:19,038 | INFO     | __main__ | === MLflow tracking run started ===
+2026-11-30 19:57:19,271 | INFO     | task_1_supervised_ML_model | Data loaded: 40575 rows from 2012-10-02 to 2018-09-30.
+2026-11-30 19:57:19,272 | INFO     | task_1_supervised_ML_model | Holiday rows flagged: 53 (0.13% of rows).
+2026-11-30 19:57:19,283 | INFO     | task_1_supervised_ML_model | Proxy label created: high_risk = 1 for 2964 rows (7.3%).
+2026-11-30 19:57:19,284 | INFO     | task_1_supervised_ML_model | Feature set ready: 26 features.
+2026-11-30 19:57:19,284 | WARNING  | task_1_supervised_ML_model | high_risk share shifts by 2.6 percentage points between train and test. Test scores may not match training behaviour.
+2026-11-30 19:57:19,285 | WARNING  | task_1_supervised_ML_model | 2 training row(s) have zero traffic and are kept as recorded.
+2026-11-30 19:57:19,285 | INFO     | task_1_supervised_ML_model | Chronological split: train 32460 rows (to 2017-10-26), test 8115 rows (from 2017-10-26)
+2026-11-30 19:57:19,286 | INFO     | task_1_supervised_ML_model | high_risk share: train 6.8%, test 9.4%.
+2026-11-30 19:57:19,338 | INFO     | __main__ | MLflow tracking store: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\mlflow\mlflow.db
+2026-11-30 19:57:19,338 | INFO     | __main__ | --- Experiment: high-risk-classification ---
+2026-11-30 19:57:19,340 | INFO     | task_1_supervised_ML_model | Accuracy of always predicting 'not high risk': 0.906.
+2026-11-30 19:57:19,423 | INFO     | task_1_supervised_ML_model | Trained Logistic regression in 0.1 s.
+2026-11-30 19:57:19,437 | INFO     | task_1_supervised_ML_model | Logistic regression test results: accuracy=0.960 precision=0.701 recall=0.996 f1=0.823 roc_auc=0.994
+2026-11-30 19:57:20,235 | INFO     | task_1_supervised_ML_model | Trained Random forest in 0.8 s.
+2026-11-30 19:57:20,358 | INFO     | task_1_supervised_ML_model | Random forest test results: accuracy=0.984 precision=0.866 recall=0.987 f1=0.923 roc_auc=0.996
+2026-11-30 19:57:26,173 | INFO     | __main__ | Logged run 'Logistic regression' in experiment 'high-risk-classification': accuracy=0.960, precision=0.701, recall=0.996, f1=0.823, roc_auc=0.994
+2026-11-30 19:57:30,088 | INFO     | __main__ | Logged run 'Random forest' in experiment 'high-risk-classification': accuracy=0.984, precision=0.866, recall=0.987, f1=0.923, roc_auc=0.996
+2026-11-30 19:57:30,089 | INFO     | __main__ | --- Experiment: traffic-volume-regression ---
+2026-11-30 19:57:30,128 | INFO     | task_1_supervised_ML_model | Trained Regressor Linear regression in 0.0 s.
+2026-11-30 19:57:30,142 | INFO     | task_1_supervised_ML_model | Linear regression test results: MAE=825.7 vehicles/hr (25.0% of mean), R-squared=0.710 (train 0.707)
+2026-11-30 19:57:30,656 | INFO     | task_1_supervised_ML_model | Trained Regressor Random forest in 0.5 s.
+2026-11-30 19:57:30,743 | INFO     | task_1_supervised_ML_model | Random forest test results: MAE=261.9 vehicles/hr (7.9% of mean), R-squared=0.943 (train 0.951)
+2026-11-30 19:57:34,393 | INFO     | __main__ | Logged run 'Linear regression' in experiment 'traffic-volume-regression': mae=825.741, mae_pct_of_mean=24.950, r2=0.710, train_r2=0.707
+2026-11-30 19:57:38,404 | INFO     | __main__ | Logged run 'Random forest' in experiment 'traffic-volume-regression': mae=261.927, mae_pct_of_mean=7.914, r2=0.943, train_r2=0.951
+2026-11-30 19:57:43,281 | INFO     | task_3_deep_learning_with_explainability | Neural network trained for 32 epochs (best validation loss 0.1839).
+2026-11-30 19:57:44,133 | INFO     | task_3_deep_learning_with_explainability | Neural network test results: MAE 299 vehicles/hr (9.0% of the mean), R2 0.935 (train R2 0.944).
+2026-11-30 19:57:50,602 | INFO     | __main__ | Logged run 'Neural network' in experiment 'traffic-volume-regression': mae=299.475, mae_pct_of_mean=9.049, r2=0.935, train_r2=0.944
+2026-11-30 19:57:50,606 | INFO     | __main__ | Saved summary of 5 runs: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\mlflow\runs_summary.csv
+2026-11-30 19:57:50,606 | INFO     | __main__ | === MLflow tracking run ended ===
