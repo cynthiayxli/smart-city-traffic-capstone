@@ -1,0 +1,21 @@
+antecedents,consequents,support,confidence,lift,improvement,meaning
+day_Weekday + time_Morning peak + weather_Wet,congestion_High,0.0119,0.9509,3.8042,0.0596,Weekday + Morning peak + Wet: High congestion in 95% of these hours (3.8x the overall 25% rate); covers 1.2% of all hours.
+day_Weekday + time_Afternoon peak,congestion_High,0.0819,0.9243,3.6979,0.2426,Weekday + Afternoon peak: High congestion in 92% of these hours (3.7x the overall 25% rate); covers 8.2% of all hours.
+day_Weekday + time_Morning peak + weather_Low visibility,congestion_High,0.015,0.9183,3.6739,0.027,Weekday + Morning peak + Low visibility: High congestion in 92% of these hours (3.7x the overall 25% rate); covers 1.5% of all hours.
+day_Weekday + time_Morning peak,congestion_High,0.079,0.8913,3.5657,0.2559,Weekday + Morning peak: High congestion in 89% of these hours (3.6x the overall 25% rate); covers 7.9% of all hours.
+time_Night + weather_Snow,congestion_Low,0.0142,0.8266,3.3065,0.0279,Night + Snow: Low congestion in 83% of these hours (3.3x the overall 25% rate); covers 1.4% of all hours.
+day_Weekend + time_Night,congestion_Low,0.0689,0.8201,3.2804,0.0214,Weekend + Night: Low congestion in 82% of these hours (3.3x the overall 25% rate); covers 6.9% of all hours.
+time_Night,congestion_Low,0.2348,0.7988,3.195,0.5488,Night: Low congestion in 80% of these hours (3.2x the overall 25% rate); covers 23.5% of all hours.
+time_Morning peak + weather_Wet,congestion_High,0.0119,0.7066,2.8268,0.0712,Morning peak + Wet: High congestion in 71% of these hours (2.8x the overall 25% rate); covers 1.2% of all hours.
+time_Afternoon peak + weather_Cloudy,congestion_High,0.0423,0.7028,2.8118,0.0211,Afternoon peak + Cloudy: High congestion in 70% of these hours (2.8x the overall 25% rate); covers 4.2% of all hours.
+time_Afternoon peak,congestion_High,0.0846,0.6818,2.7275,0.4318,Afternoon peak: High congestion in 68% of these hours (2.7x the overall 25% rate); covers 8.5% of all hours.
+time_Morning peak + weather_Low visibility,congestion_High,0.015,0.67,2.6804,0.0346,Morning peak + Low visibility: High congestion in 67% of these hours (2.7x the overall 25% rate); covers 1.5% of all hours.
+time_Morning peak,congestion_High,0.079,0.6354,2.5421,0.3855,Morning peak: High congestion in 64% of these hours (2.5x the overall 25% rate); covers 7.9% of all hours.
+time_Evening,congestion_Medium,0.2043,0.9756,1.9511,0.4756,Evening: Medium congestion in 98% of these hours (2.0x the overall 50% rate); covers 20.4% of all hours.
+day_Weekend + time_Afternoon peak,congestion_Medium,0.0327,0.9201,1.8401,0.2367,Weekend + Afternoon peak: Medium congestion in 92% of these hours (1.8x the overall 50% rate); covers 3.3% of all hours.
+day_Weekend + time_Midday,congestion_Medium,0.0649,0.9124,1.8247,0.229,Weekend + Midday: Medium congestion in 91% of these hours (1.8x the overall 50% rate); covers 6.5% of all hours.
+time_Midday + weather_Snow,congestion_Medium,0.0116,0.7785,1.5569,0.1134,Midday + Snow: Medium congestion in 78% of these hours (1.6x the overall 50% rate); covers 1.2% of all hours.
+day_Weekend + weather_Cloudy,congestion_Medium,0.0776,0.7427,1.4854,0.0593,Weekend + Cloudy: Medium congestion in 74% of these hours (1.5x the overall 50% rate); covers 7.8% of all hours.
+time_Midday + weather_Low visibility,congestion_Medium,0.015,0.6913,1.3826,0.0262,Midday + Low visibility: Medium congestion in 69% of these hours (1.4x the overall 50% rate); covers 1.5% of all hours.
+day_Weekend,congestion_Medium,0.1953,0.6834,1.3667,0.1834,Weekend: Medium congestion in 68% of these hours (1.4x the overall 50% rate); covers 19.5% of all hours.
+time_Midday,congestion_Medium,0.1651,0.6651,1.3302,0.1651,Midday: Medium congestion in 67% of these hours (1.3x the overall 50% rate); covers 16.5% of all hours.
