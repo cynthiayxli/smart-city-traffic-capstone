@@ -1,0 +1,16 @@
+2026-11-30 18:09:06,435 | INFO     | __main__ | === Deep learning run started ===
+2026-11-30 18:09:06,670 | INFO     | __main__ | Data loaded: 40575 rows from 2012-10-02 to 2018-09-30.
+2026-11-30 18:09:06,671 | INFO     | __main__ | Holiday rows flagged: 53 (0.13% of rows).
+2026-11-30 18:09:06,672 | INFO     | __main__ | Feature set ready: 26 features.
+2026-11-30 18:09:06,672 | WARNING  | __main__ | 2 training row(s) have zero traffic and are kept as recorded.
+2026-11-30 18:09:06,673 | INFO     | __main__ | Chronological split: train 32460 rows (to 2017-10-26), test 8115 rows (from 2017-10-26)
+2026-11-30 18:09:06,676 | INFO     | __main__ | --- Neural network: predicting traffic_volume ---
+2026-11-30 18:09:11,739 | INFO     | __main__ | Neural network trained for 32 epochs (best validation loss 0.1839).
+2026-11-30 18:09:12,548 | INFO     | __main__ | Neural network test results: MAE 299 vehicles/hr (9.0% of the mean), R2 0.935 (train R2 0.944).
+2026-11-30 18:09:12,550 | INFO     | __main__ | --- SHAP explainability ---
+2026-11-30 18:09:12,551 | INFO     | __main__ | Running SHAP (Kernel explainer) on 100 test hours against 100 background hours.
+2026-11-30 18:10:29,922 | INFO     | __main__ | Mean absolute SHAP value (vehicles/hr), top 6: hour of day (1549), is_weekend (235), day of week (159), weather type (113), month (88), is_low_visibility (50).
+2026-11-30 18:10:29,923 | INFO     | __main__ | Hour, day-of-week, month and weekend/holiday carry 90% of the SHAP importance; weather and temperature features carry 10%.
+2026-11-30 18:10:29,943 | INFO     | __main__ | Saved model: C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models\neural_network.keras
+2026-11-30 18:10:30,164 | INFO     | __main__ | Saved metrics, SHAP importance table and plot to C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\models
+2026-11-30 18:10:30,164 | INFO     | __main__ | === Deep learning run ended ===

@@ -1,0 +1,2 @@
+,Model,MAE (vehicles/hr),MAE as % of mean,R-squared,Train R-squared
+0,Neural network,299.4754943847656,9.048794275704806,0.9351545572280884,0.9442891478538513
