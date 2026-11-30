@@ -1,0 +1,2 @@
+day_type,weather,weather_used,window_start,window_end,avg_volume,busiest_start,pct_below_busiest,recommendation
+weekend,any,any,6,7,1103,13,75.0,"For a weekend journey, consider travelling between 6:00 AM and 7:00 AM, when historical traffic volumes are typically lower (about 1,103 vehicles per hour, 75% below the busiest hour at 1:00 PM). Searched between 6:00 AM and 6:00 PM."
