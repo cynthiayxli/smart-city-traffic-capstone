@@ -1,0 +1,30 @@
+2026-11-30 21:05:47,696 | INFO     | __main__ | === Monitoring run started ===
+2026-11-30 21:05:47,983 | INFO     | task_1_supervised_ML_model | Data loaded: 40575 rows from 2012-10-02 to 2018-09-30.
+2026-11-30 21:05:47,984 | INFO     | task_1_supervised_ML_model | Holiday rows flagged: 53 (0.13% of rows).
+2026-11-30 21:05:47,996 | INFO     | task_1_supervised_ML_model | Proxy label created: high_risk = 1 for 2964 rows (7.3%).
+2026-11-30 21:05:47,997 | INFO     | task_1_supervised_ML_model | Feature set ready: 26 features.
+2026-11-30 21:05:47,997 | WARNING  | task_1_supervised_ML_model | high_risk share shifts by 2.6 percentage points between train and test. Test scores may not match training behaviour.
+2026-11-30 21:05:47,998 | WARNING  | task_1_supervised_ML_model | 2 training row(s) have zero traffic and are kept as recorded.
+2026-11-30 21:05:47,999 | INFO     | task_1_supervised_ML_model | Chronological split: train 32460 rows (to 2017-10-26), test 8115 rows (from 2017-10-26)
+2026-11-30 21:05:47,999 | INFO     | task_1_supervised_ML_model | high_risk share: train 6.8%, test 9.4%.
+2026-11-30 21:05:47,999 | INFO     | __main__ | Baseline: recorded test MAE 261.9 vehicles/hr. Error alert above 1.25 x baseline, feature drift above PSI 0.25.
+2026-11-30 21:05:48,056 | WARNING  | __main__ | Skipped 2017-10: only 126 production hours (need 300).
+2026-11-30 21:05:48,057 | INFO     | __main__ | 2017-11 error: MAE 338 (1.29 x baseline) -> ALERT
+2026-11-30 21:05:48,057 | INFO     | __main__ | 2017-12 error: MAE 377 (1.44 x baseline) -> ALERT
+2026-11-30 21:05:48,057 | INFO     | __main__ | 2018-01 error: MAE 354 (1.35 x baseline) -> ALERT
+2026-11-30 21:05:48,057 | INFO     | __main__ | 2018-02 error: MAE 261 (1.00 x baseline) -> OK
+2026-11-30 21:05:48,057 | INFO     | __main__ | 2018-03 error: MAE 225 (0.86 x baseline) -> OK
+2026-11-30 21:05:48,057 | INFO     | __main__ | 2018-04 error: MAE 314 (1.20 x baseline) -> OK
+2026-11-30 21:05:48,057 | INFO     | __main__ | 2018-05 error: MAE 230 (0.88 x baseline) -> OK
+2026-11-30 21:05:48,058 | INFO     | __main__ | 2018-06 error: MAE 164 (0.63 x baseline) -> OK
+2026-11-30 21:05:48,058 | INFO     | __main__ | 2018-07 error: MAE 243 (0.93 x baseline) -> OK
+2026-11-30 21:05:48,058 | INFO     | __main__ | 2018-08 error: MAE 159 (0.61 x baseline) -> OK
+2026-11-30 21:05:48,058 | INFO     | __main__ | 2018-09 error: MAE 220 (0.84 x baseline) -> OK
+2026-11-30 21:05:48,061 | INFO     | __main__ | temp_c drift: PSI 0.109 -> OK
+2026-11-30 21:05:48,062 | INFO     | __main__ | clouds_all drift: PSI 0.855 -> DRIFT
+2026-11-30 21:05:48,064 | INFO     | __main__ | weather_group drift: PSI 0.049 -> OK
+2026-11-30 21:05:48,065 | INFO     | __main__ | is_raining drift: PSI 0.000 -> OK
+2026-11-30 21:05:48,071 | WARNING  | __main__ | Prediction error is above the threshold in 3 of 11 months: 2017-11, 2017-12, 2018-01
+2026-11-30 21:05:48,072 | WARNING  | __main__ | Feature drift (PSI above 0.25) in: clouds_all
+2026-11-30 21:05:48,072 | INFO     | __main__ | Saved results to C:\Users\dunsa\OneDrive\Documents\NUS Programme\Capstone\smart-city-traffic-capstone\part3_machine_learning\monitoring
+2026-11-30 21:05:48,076 | INFO     | __main__ | === Monitoring run ended ===
