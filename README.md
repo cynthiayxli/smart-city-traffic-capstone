@@ -31,6 +31,7 @@ smart-city-traffic-capstone/
 │   │   └── traffic_query_cli.log               CLI log (appended on every query)
 │   ├── figures/                                PNG output of visualizations.py
 │   └── pipeline.log                            log of pipeline, feature_engineering and visualisations
+│   └── task_2_methodology_and_findings.md      short report summarising methodogy and findings from task 2
 └── part3_machine_learning/
     ├── notebooks/
     │   ├── task_1_supervised_ML_model.py       classification and regression
