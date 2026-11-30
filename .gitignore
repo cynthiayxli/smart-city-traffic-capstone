@@ -18,3 +18,4 @@ Thumbs.db
 
 # Local secrets (not used here, but safe default)
 .env
+part3_machine_learning/mlflow/artifacts/
